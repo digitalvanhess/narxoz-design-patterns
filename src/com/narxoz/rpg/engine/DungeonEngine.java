@@ -5,6 +5,7 @@ import com.narxoz.rpg.combatant.Hero;
 import com.narxoz.rpg.observer.EventBus;
 import com.narxoz.rpg.observer.GameEvent;
 import com.narxoz.rpg.observer.GameEventType;
+import com.narxoz.rpg.strategy.BerserkerStrategy;
 
 import java.util.HashSet;
 import java.util.List;
@@ -24,10 +25,23 @@ public class DungeonEngine {
         int roundsPlayed = 0;
         Set<String> lowHpTriggered = new HashSet<>();
         Set<String> deathTriggered = new HashSet<>();
+        boolean strategySwitched = false;
 
         while (roundsPlayed < maxRounds && boss.isAlive() && hasLivingHeroes(heroes)) {
             roundsPlayed++;
             System.out.println("\n=== Round " + roundsPlayed + " ===");
+
+            if (!strategySwitched && roundsPlayed == 3) {
+                for (Hero hero : heroes) {
+                    if (hero.isAlive()) {
+                        hero.setStrategy(new BerserkerStrategy());
+                        strategySwitched = true;
+                        System.out.println("[Tactics] " + hero.getName()
+                                + " switches strategy to " + hero.getStrategy().getName());
+                        break;
+                    }
+                }
+            }
 
             for (Hero hero : heroes) {
                 if (!hero.isAlive() || !boss.isAlive()) {
