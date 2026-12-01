@@ -1,0 +1,49 @@
+@startuml
+skinparam classAttributeIconSize 0
+
+interface GameObserver {
+  +onEvent(event: GameEvent): void
+}
+
+enum GameEventType {
+  ATTACK_LANDED
+  HERO_LOW_HP
+  HERO_DIED
+  BOSS_PHASE_CHANGED
+  BOSS_DEFEATED
+}
+
+class GameEvent {
+  -type: GameEventType
+  -sourceName: String
+  -value: int
+  +getType(): GameEventType
+  +getSourceName(): String
+  +getValue(): int
+}
+
+class EventBus {
+  -observers: List<GameObserver>
+  +registerObserver(observer: GameObserver): void
+  +publish(event: GameEvent): void
+}
+
+class BattleLogger
+class AchievementTracker
+class PartySupport
+class HeroStatusMonitor
+class LootDropper
+class DungeonBoss
+
+GameObserver <|.. BattleLogger
+GameObserver <|.. AchievementTracker
+GameObserver <|.. PartySupport
+GameObserver <|.. HeroStatusMonitor
+GameObserver <|.. LootDropper
+GameObserver <|.. DungeonBoss
+
+EventBus --> GameObserver : notifies
+EventBus --> GameEvent : publishes
+GameEvent --> GameEventType
+
+@enduml

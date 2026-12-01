@@ -1,0 +1,51 @@
+@startuml
+skinparam classAttributeIconSize 0
+
+interface CombatStrategy {
+  +calculateDamage(basePower: int): int
+  +calculateDefense(baseDefense: int): int
+  +getName(): String
+}
+
+class BalancedStrategy
+class BerserkerStrategy
+class GuardianStrategy
+class BossPhaseOneStrategy
+class BossPhaseTwoStrategy
+class BossPhaseThreeStrategy
+
+class Hero {
+  -name: String
+  -hp: int
+  -maxHp: int
+  -attackPower: int
+  -defense: int
+  -strategy: CombatStrategy
+  +setStrategy(strategy: CombatStrategy): void
+  +calculateAttackDamage(): int
+  +calculateDefenseValue(): int
+}
+
+class DungeonBoss {
+  -name: String
+  -hp: int
+  -maxHp: int
+  -attackPower: int
+  -defense: int
+  -currentPhase: int
+  -strategy: CombatStrategy
+  +calculateAttackDamage(): int
+  +calculateDefenseValue(): int
+}
+
+CombatStrategy <|.. BalancedStrategy
+CombatStrategy <|.. BerserkerStrategy
+CombatStrategy <|.. GuardianStrategy
+CombatStrategy <|.. BossPhaseOneStrategy
+CombatStrategy <|.. BossPhaseTwoStrategy
+CombatStrategy <|.. BossPhaseThreeStrategy
+
+Hero --> CombatStrategy : uses
+DungeonBoss --> CombatStrategy : uses
+
+@enduml
